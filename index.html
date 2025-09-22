@@ -1,0 +1,153 @@
+<html>
+    <head><title>Mini Project</title></head>
+    <body bgcolor="powderblue">
+        <h1 align="center">Filter Fun</h1>
+        <hr>
+        <center>
+        <canvas id="can1"></canvas>
+        <p>
+            <h3>Load Image</h3>
+            <input type="file" accept="image/*" multiple="false" id="i1" onchange="upload(event)">
+            <br>
+            <h3>Choose Filter</h3>
+            <input type="button" value="Grayscale" id="btn1" onclick="grayscale()">
+              <input type="button" value="Red" id="btn2" onclick="red()">
+              <input type="button" value="Blue" id="btn" onclick="Blue()">
+              <input type="button" value="Green" id="btn6" onclick="Green()">
+              <input type="button" value="Rainbow" id="btn5" onclick="rainbow()">
+            <br><br>
+            <input type="button" value="Reset Image" id="btn3" onclick="resetimage()">
+            <br><br>
+            <input type="button" value="Clear Canvas" id="btn4" onclick="clearCanvas()">
+            <br><br>
+            <input type="button" value="Download Image" id="btndi" onclick="download()">
+        </p>
+        </center>
+        <style>
+            h1,h3,input{
+                color:navy;
+            }
+            canvas{
+                width:500px;
+                height:auto;
+                border: 1px solid #c3c3c3;
+                border-radius: 10px;
+            }
+        </style>
+        <script>
+            let img=null;
+            let can=document.getElementById("can1");
+            let ctx=can.getContext("2d");
+            function upload(event)
+            {
+                img=new Image();
+                img.onload=function()
+                {
+                    // let w=img.width;
+                    // let h=img.height;
+                    ctx.clearRect(0,0,can.width,can.height);
+                    ctx.drawImage(img,0,0,can.width,can.height);
+                }
+                img.src=URL.createObjectURL(event.target.files[0]);
+            }
+            function grayscale()
+            {
+                let imgData=ctx.getImageData(0,0,can.width,can.height);
+                let data=imgData.data;
+                for(let i=0;i<data.length;i+=4)
+            {
+                let r=data[i];
+                let g=data[i+1];
+                let b=data[i+2];
+                let gray=(r+g+b)/3;
+                data[i]=data[i+1]=data[i+2]=gray;
+            }
+            ctx.putImageData(imgData,0,0);
+            }
+            function red()
+            {
+                let imgData=ctx.getImageData(0,0,can.width,can.height);
+                let data=imgData.data;
+                for(let i=0;i<data.length;i+=4)
+            {
+                let r=data[i];
+                let g=data[i+1];
+                let b=data[i+2];
+                let gray=(r+g+b)/3;
+                data[i]=r;
+                data[i+1]=0;
+                data[i+2]=0;
+            }
+            ctx.putImageData(imgData,0,0);
+            }
+            function Blue()
+            {
+                let imgData=ctx.getImageData(0,0,can.width,can.height);
+                let data=imgData.data;
+                for(let i=0;i<data.length;i+=4)
+            {
+                let r=data[i];
+                let g=data[i+1];
+                let b=data[i+2];
+                let gray=(r+g+b)/3;
+                data[i]=0;
+                data[i+1]=0;
+                data[i+2]=b;
+            }
+            ctx.putImageData(imgData,0,0);
+            }
+            function Green()
+            {
+                let imgData=ctx.getImageData(0,0,can.width,can.height);
+                let data=imgData.data;
+                for(let i=0;i<data.length;i+=4)
+            {
+                let r=data[i];
+                let g=data[i+1];
+                let b=data[i+2];
+                let gray=(r+g+b)/3;
+                data[i]=0;
+                data[i+1]=g;
+                data[i+2]=0;
+            }
+            ctx.putImageData(imgData,0,0);
+            }
+            function resetimage()
+            {
+                ctx.clearRect(0,0,can.width,can.height);
+                ctx.drawImage(img,0,0,can.width,can.height);
+            }
+            function clearCanvas()
+            {
+                ctx.clearRect(0,0,can.width,can.height);
+            }
+            function rainbow()
+            {
+                let gradient=ctx.createLinearGradient(0,0,0,can.height);
+                gradient.addColorStop(0.0,"violet");
+                gradient.addColorStop(1/7,"indigo");
+                gradient.addColorStop(2/7,"blue");
+                gradient.addColorStop(3/7,"green");
+                gradient.addColorStop(4/7,"yellow");
+                gradient.addColorStop(5/7,"orange");
+                gradient.addColorStop(6/7,"red");
+                ctx.globalAlpha=0.4;
+                ctx.fillStyle=gradient;
+                ctx.fillRect(0,0,can.width,can.height);
+                ctx.globalAlpha=1.0;
+            }
+            function download()
+            {
+                if(can.width===0 || can.height===0)
+            {
+                alert("Nothing to Download!");
+                return;
+            }
+            let link=document.createElement("a");
+            link.download="Filtered_image.jpg";
+            link.href=can.toDataURL("image/jpg");
+            link.click();
+            }
+        </script>
+    </body>
+</html>
